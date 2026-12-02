@@ -17,11 +17,6 @@ OpenStack & Kubernetes 운영 문서화 및 국제화
    reStructuredText(rST) 로 작성되며, ``tox`` 로 빌드하고 GitHub Actions 로
    렌더링을 검증합니다.
 
-.. note::
-
-   현재 문서는 초기 골격 단계입니다. 각 섹션의 본문은 추후 단계적으로
-   보완할 예정입니다 (각 문서의 ``note``/TODO 참고).
-
 
 목차
 ====
@@ -30,29 +25,9 @@ OpenStack & Kubernetes 운영 문서화 및 국제화
    :maxdepth: 2
 
    introduction/index
-
-.. toctree::
-   :maxdepth: 2
-
    foundations/index
-
-.. toctree::
-   :maxdepth: 5
-
    integration-patterns
-
-.. toctree::
-   :maxdepth: 2
-
-
-.. toctree::
-   :maxdepth: 1
-
    contributing
-
-.. toctree::
-   :maxdepth: 1
-
    glossary
 
 

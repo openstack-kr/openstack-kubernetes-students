@@ -7,15 +7,7 @@ Helm 은 Kubernetes 애플리케이션의 패키징·배포를 선언적으로 �
 자체의 상세는 공식 문서로 링크하고, 여기서는 "이 개념이 OpenStack·Kubernetes
 결합에서 무엇에 쓰이는가"에 초점을 둡니다.
 
-.. note::
 
-   기여자 작업용 골격입니다. 도구 사용법을 재설명하지 말고, 각 개념이
-   OpenStack·Kubernetes 결합의 어디에 쓰이는지(왜 알아야 하는지)를 한 줄로
-   유지하세요. 상세는 공식 문서와 해당 섹션으로.
-
-.. warning::
-
-   **아래는 추가한 내용. 검토 후 기존 내용 삭제 필요.**
 
 OpenStack 서비스 하나를 Kubernetes에 배포할 때도 Deployment, Service,
 Secret 등 여러 리소스가 필요합니다. Helm은 이 리소스들을 차트로 묶고

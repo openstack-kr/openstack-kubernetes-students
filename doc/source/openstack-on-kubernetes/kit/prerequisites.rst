@@ -38,10 +38,15 @@ Ubuntu 호스트에 ``git`` 과 ``make`` 가 있어야 합니다.
 
    git clone https://github.com/mayura13/openstack_project.git
    cd openstack_project
+   git switch --detach 2bc695ebd1eb12059326849c82fe494dcbf48bdb
    git rev-parse HEAD
-   make stage-0
 
-최신 커밋이 이 문서의 기준과 다르면 변경된 스크립트를 대조합니다.
+위 명령은 새로 복제한 작업 폴더에서 실행합니다.
+이 기준 커밋에서는 저장소 최상위에 ``Makefile`` 과 ``stage0/`` 이 있습니다.
+현재 main은 ``openstack-on-k8s/`` 와 ``k8s-on-openstack/`` 으로
+구조가 나뉘므로 최신 코드와 이 문서의 경로·명령을 섞지 않습니다.
+기준 커밋을 사용해도 외부 다운로드와 실제 구축 성공은 별도로 확인합니다.
+
 단계를 나누어 실행할 때는 아래 순서를 사용합니다.
 
 .. code-block:: bash
