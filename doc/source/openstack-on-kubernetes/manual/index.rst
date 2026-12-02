@@ -1,4 +1,4 @@
-수동구축
+수동 구축
 ==============================================
 
 처음 시작하는 분께
@@ -23,6 +23,10 @@ OpenStack 설치가 끝난 뒤 사용자가 만드는 인스턴스도 VM이지�
        ├─ ctrl-worker: OpenStack 제어 서비스
        ├─ compute-1: OpenStack 컴퓨트 서비스
        └─ compute-2: OpenStack 컴퓨트 서비스
+
+이 가이드는 사용자가 단계별 설정과 명령을 직접 실행한 기록입니다.
+Terraform, Ansible, Kubespray, Helm의 자동화 기능도 사용합니다.
+각 단계의 실행 위치·작업·확인 결과를 읽은 뒤 다음 단계로 진행합니다.
 
 시작 전에 팀에서 다음 자료를 받아야 합니다.
 
@@ -75,8 +79,12 @@ Windows PC에서 VS Code 터미널을 열고 다음 명령으로 Ubuntu 호스�
 ------------------------------------------------------------------------------------------
 
 개요에서 서버 구성을 확인한 뒤 0~7단계를 차례로 읽습니다.
-0~6단계는 11월 1~2일까지의 설치·API 검증을, 7단계는 11월 3~4일의
-Horizon 로그인과 인스턴스 생성 실습을 설명합니다. 낯선 용어는 :doc:`/glossary` 에서 확인합니다.
+0~6단계에서는 실습 환경 준비부터 OpenStack 서비스의
+배포 및 API 동작 검증까지 다룹니다.
+
+7단계에서는 Horizon을 추가로 구성하고, 사용자
+인스턴스의 생성 및 실행 상태와 내부 네트워크 동작을
+확인합니다. 낯선 용어는 :doc:`/glossary` 에서 확인합니다.
 
 .. toctree::
    :maxdepth: 1
@@ -92,5 +100,5 @@ Horizon 로그인과 인스턴스 생성 실습을 설명합니다. 낯선 용�
    ch7_horizon
    ch8_troubleshooting
    appendix_versions
-   appendix_manual_refs
    appendix_diagnostics
+   appendix_manual_refs

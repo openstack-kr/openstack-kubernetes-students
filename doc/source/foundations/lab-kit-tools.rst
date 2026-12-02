@@ -62,7 +62,11 @@ Lab Kit 구축은 서버 준비, 노드 VM 생성, Kubernetes 설치, OpenStack 
      - 각 계층의 상태와 구현된 기능 검증 결과·비교용 정보 기록
      - 실행한 항목별 결과와 로그
 
-PDF의 두 1단계 행은 인프라 정의 도구와 실제 VM 실행 기반을 나누어 설명합니다.
+Terraform은 VM과 네트워크 등의 인프라 자원을 정의하고,
+libvirt와 QEMU/KVM은 실제 VM의 관리와 실행을 담당합니다.
+
+각 도구는 서로 다른 역할을 수행하지만 하나의 인프라
+구축 단계에서 연계하여 사용합니다.
 가상화 기반이 Terraform이 생성한 VM을 실행하므로 하나의 단계 안에서 연결됩니다.
 
 Ansible의 일반적인 담당 범위에는 호스트명과 시간 서비스 설정도 포함할 수 있습니다.
@@ -143,50 +147,67 @@ Horizon 실습은 웹 UI를 통한 사용자 자원 생성·확인 단계로 이
 * `OpenStack-Helm <https://docs.openstack.org/openstack-helm/latest/>`_
 
 
-현재 구현 코드에서의 연결
-------------------------------------------------------------------------------------------
+구현 코드와 도구의 역할
+------------------------------------------------------------
 
 구현 저장소 ``mayura13/openstack_project`` 의 기준 커밋은
 ``2bc695ebd1eb12059326849c82fe494dcbf48bdb`` 입니다.
-PDF의 단계별 역할을 다음 코드와 연결해서 읽을 수 있습니다.
 
-.. list-table:: 역할과 구현 파일
+각 단계에서 사용하는 도구의 역할과 실제 구현 파일의
+관계는 다음과 같습니다.
+
+.. list-table:: 단계별 역할과 구현 파일
    :header-rows: 1
+   :widths: 10 40 50
 
    * - 단계
      - 구현 위치
-     - 역할을 이해할 때 볼 내용
-   * - 0
+     - 주요 역할
+   * - 0단계
      - ``stage0/``
-     - 호스트 검사와 도구 설치, Python 가상환경 분리
-   * - 1
-     - ``stage1/terraform/``, ``common/generate-inventory.py``
-     - Terraform이 생성한 노드 정보를 Ansible 인벤토리로 전달
-   * - 2
+     - 호스트 환경 검사, 도구 설치 및 Python 가상환경 구성
+   * - 1단계
+     - ``stage1/terraform/``,
+
+       ``common/generate-inventory.py``
+     - Terraform 기반 VM 생성 및 Ansible 인벤토리 구성
+   * - 2단계
      - ``stage2/prepare-nodes.yml``
-     - swap, 커널 모듈·파라미터, hosts, Netplan 설정
-   * - 3
+     - swap, 커널 모듈, 커널 매개변수 및 네트워크 설정
+   * - 3단계
      - ``stage3/``
-     - Kubespray 인벤토리 준비와 cluster.yml 실행
-   * - 4
+     - Kubespray 인벤토리 준비 및 Kubernetes 클러스터 구축
+   * - 4단계
      - ``stage4/``
-     - kubectl로 라벨 적용, Kubespray로 local-path 구성, Helm 준비
-   * - 5
-     - ``stage5/deploy.sh``, ``stage5/values/``
-     - Horizon을 포함한 12개 릴리스의 차트와 설정 조합
-   * - 6. 검증·상태 수집
+     - 노드 라벨 적용, local-path 구성 및 Helm 배포 준비
+   * - 5단계
+     - ``stage5/deploy.sh``,
+
+       ``stage5/values/``
+     - Horizon을 포함한 OpenStack 서비스 배포 및 설정
+   * - 6단계
      - ``stage6/``
-     - kubectl port-forward, OpenStack CLI와 curl로 API 검사 및 상태 수집
+     - OpenStack API 및 서비스 동작 검증, 상태 정보 수집
 
-Helm은 Kubernetes 애플리케이션 배포 도구이고, 이 구현의 단계 전체를 이어 주는
-진입점은 Makefile과 Shell입니다. ``make deploy`` 는 0~6단계를 실행합니다.
-``make stage-6`` 는 서비스 검증과 상태 수집을 실행하며 사용자 인스턴스 부팅까지
-시험하지 않습니다. 검증 결과의 기본 저장 경로는 ``logs/evaluation`` 입니다.
+Helm은 Kubernetes 애플리케이션을 배포하는 도구입니다.
+전체 구축 단계의 실행과 연결은 Makefile과 셸 스크립트를
+통해 관리합니다.
 
-PDF의 4단계 역할을 구체화하면 kubectl은 노드 라벨과 네임스페이스를,
-Kubespray는 local-path 구성을, Helm 관련 준비는 차트 배포 도구와 저장소를 담당합니다.
-실행법과 알려진 코드 불일치는 :doc:`/openstack-on-kubernetes/kit/index` 와
-:doc:`/openstack-on-kubernetes/kit/troubleshooting` 에서 확인합니다.
+``make deploy`` 는 0~6단계를 순서대로 실행합니다.
+``make stage-6`` 은 서비스 검증과 상태 정보 수집을
+수행하며, 사용자 인스턴스의 부팅까지 검증하지는 않습니다.
+
+검증 결과의 기본 저장 경로는 ``logs/evaluation`` 입니다.
+
+4단계에서는 kubectl을 이용해 노드 라벨과 네임스페이스를
+설정하고, Kubespray를 이용해 local-path 환경을 구성합니다.
+Helm 관련 준비 작업에서는 차트 배포 도구와 저장소를
+설정합니다.
+
+자세한 실행 절차와 구현상의 주의사항은
+:doc:`../openstack-on-kubernetes/kit/index` 와
+:doc:`../openstack-on-kubernetes/kit/troubleshooting` 을
+참고합니다.
 
 
 구현 근거

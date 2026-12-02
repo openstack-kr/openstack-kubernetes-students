@@ -343,6 +343,28 @@ Calico Typha 규칙이 장기적으로 유지되는지는
 관리 클러스터, Terraform 공용 자원 및 OpenStack
 서비스 전체에 대한 삭제 시험은 수행하지 않았습니다.
 
+후속 자동화 기록과의 구분
+--------------------------------------------
+
+위의 미검증 항목은 이 수동 구축 기록의 범위입니다.
+별도 구현 저장소의 KoO README에는 삭제 후 같은 매니페스트로
+클러스터를 한 번 재생성한 후속 시험이 기록되어 있습니다.
+이 기록은 새 서버의 전체 반복 구축 성공이나 이번 문서 검토에서
+직접 재실행한 결과를 뜻하지 않습니다.
+
+같은 README에도 재생성 미시험이라는 이전 문구가 남아 있으므로,
+정확한 회차·시각·커밋은 원본 실행 로그와 대조해야 합니다.
+서로 다른 회차의 수치와 소요 시간을 합쳐 하나의 결과로 만들지 않습니다.
+
+또한 후속 구현은 Calico Typha 규칙을 CAPO가 관리하는 정의로 옮겼습니다.
+수동 구축의 OpenStack CLI 추가 명령을 장기 유지가 보장되는 설정으로
+해석하지 않습니다. 해당 수정의 새 클러스터 검증 여부는 별도 확인 대상입니다.
+
+* `후속 KoO README와 검증 범위
+  <https://github.com/mayura13/openstack_project/blob/33f7476a76dccdf432f496fd326489e84b35fbb9/k8s-on-openstack/README.md>`_
+* `CAPO 관리 보안 그룹 규칙을 포함한 템플릿
+  <https://github.com/mayura13/openstack_project/blob/33f7476a76dccdf432f496fd326489e84b35fbb9/k8s-on-openstack/stage4/k8s-lab.yaml.tpl>`_
+
 향후 개선 방향
 --------------
 

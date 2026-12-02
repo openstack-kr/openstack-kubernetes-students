@@ -3,13 +3,10 @@ OpenStack ↔ Kubernetes 연동 인터페이스
 ======================================
 
 가상화 기초·OpenStack·Kubernetes 세 레이어를 이해했다면, 다음은 두 기술을
-실제로 잇는 표준 인터페이스입니다. 각 개념의 상세는 통합 패턴·네트워킹·
-스토리지 섹션에서 다루며, 이 문서는 "무엇을 어디서 다루는지" 를 안내하는
-지도(signpost) 역할을 합니다.
+실제로 잇는 표준 인터페이스입니다. 배치 방향은 :doc:`/integration-patterns`,
+스토리지 개념은 :doc:`kubernetes-csi`, 실제 설정은 각 통합 패턴의
+구축 가이드에서 확인합니다.
 
-.. warning::
-
-   **아래는 추가한 내용. 검토 후 기존 내용 삭제 필요.**
 
 두 시스템을 함께 사용할 때는 어느 시스템이 아래에서 자원을 제공하는지부터
 확인합니다. 같은 도구 이름이 나와도 배치 방향에 따라 역할이 달라집니다.
@@ -35,8 +32,8 @@ OpenStack ↔ Kubernetes 연동 인터페이스
 
 Lab Kit의 노드 VM은 호스트 libvirt가 만들고, Kubespray가 그 VM에 Kubernetes를
 구축합니다. OpenStack-Helm은 이 Kubernetes에 OpenStack을 배포합니다.
-향후 OpenStack의 VM으로 별도 Kubernetes 클러스터를 만들 경우에는 두 번째
-방향의 연동을 추가로 구성해야 합니다.
+OpenStack VM 위에 별도 Kubernetes 클러스터를 만드는 두 번째 방향은
+:doc:`/kubernetes-on-openstack/manual/index` 에서 설명합니다.
 
 실행·네트워크·스토리지 경계
 ------------------------------------------------------------

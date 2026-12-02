@@ -54,10 +54,21 @@ Kubernetes는 컨테이너 애플리케이션의 배포와 확장,
 * 구축 과정에서 발생한 오류와 해결 방법 정리
 * Sphinx 기반 한글 기술 문서 작성 및 배포
 
-특히 OpenStack on Kubernetes 환경에서는
-Terraform, Ansible, Kubespray, OpenStack-Helm을
-활용하여 단계별 구축 절차를 구성하고,
-반복 구축을 통해 재현성을 검증했습니다.
+OpenStack on Kubernetes 환경에서는 Terraform, Ansible,
+Kubespray, OpenStack-Helm을 활용한 수동 구축 기록과
+Lab Kit 자동 구축 절차를 제공합니다.
+
+Kubernetes on OpenStack 환경에서는 Kolla-Ansible, Terraform,
+Cluster API와 CAPO를 활용한 단계별 수동 구축 기록을 제공합니다.
+수동 구축은 사용자가 단계별 설정과 명령을 직접 실행한다는 뜻이며,
+자동화 도구를 사용하지 않는다는 뜻은 아닙니다.
+별도 구현 저장소에는 KoO 자동화 코드도 있습니다.
+문서 범위와 코드 위치는 :doc:`../kubernetes-on-openstack/index` 에서
+확인합니다.
+
+기존 환경의 기능 검사, 삭제 후 재생성, 새 서버의 전체 반복 구축은
+서로 다른 검증입니다. 검증 완료 여부는 각 가이드에 기록된
+환경·시점·시험 범위를 기준으로 판단합니다.
 
 문서화의 목적
 -------------
@@ -99,7 +110,7 @@ OpenInfra Lab Kit 관련 문서에서는 구축 자동화
 #. :doc:`../openstack-on-kubernetes/index` 또는
    :doc:`../kubernetes-on-openstack/index` 선택
 #. 단계별 수동 구축 가이드 학습 및 실습
-#. OpenInfra Lab Kit 자동 구축 절차 확인
+#. OpenStack on Kubernetes는 Lab Kit 자동 구축 절차도 확인
 #. 구축 결과 검증 및 문제 해결
 
 오픈소스 커뮤니티와의 연계

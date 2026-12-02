@@ -285,6 +285,18 @@ TCP 5473 포트의 접근 범위는 해당 컨트롤플레인 및
    위 명령어는 재현 편의를 위해 이름으로 ID를 조회하는
    방식으로 정리했습니다.
 
+.. warning::
+
+   위 명령은 당시 수동 구축에서 수행한 조치입니다.
+   CAPO가 관리하는 보안 그룹에 직접 추가한 규칙은 컨트롤러의
+   재조정으로 제거될 수 있으므로 영구 설정으로 간주하지 않습니다.
+   후속 자동화 구현은 ``OpenStackCluster`` 의
+   ``managedSecurityGroups.clusterNodesSecurityGroupRules`` 에
+   Typha 규칙을 선언합니다. 적용 전에는 기존 규칙과 사용 중인
+   CAPO API 버전을 대조합니다.
+   관련 코드와 후속 검증 범위는 :doc:`appendix_diagnostics` 에서 확인합니다.
+
+
 Calico 및 OCCM 상태 확인
 ------------------------
 
@@ -326,87 +338,10 @@ OCCM 파드가 Running 상태인지 확인합니다.
 동작했으며, 확인 대상 Job은 존재하지 않았습니다.
 
 검증 d. 서비스 동작
--------------------
-
-서로 다른 워커 노드에 테스트용 파드를 하나씩 배치하여
-파드 간 통신과 Kubernetes Service 동작을 확인합니다.
-
-먼저 워커 노드 이름을 확인합니다.
-
-.. code-block:: bash
-
-   kubectl get nodes
-
-테스트 매니페스트를 생성합니다.
-
-.. code-block:: bash
-
-   nano ~/capi/d-test.yaml
-
-다음 내용을 작성합니다.
-
-.. code-block:: yaml
-
-   apiVersion: v1
-   kind: Namespace
-   metadata:
-     name: d-test
-   ---
-   apiVersion: v1
-   kind: Pod
-   metadata:
-     name: web-a
-     namespace: d-test
-     labels:
-       app: web
-   spec:
-     nodeName: "<WORKER_1_NAME>"
-     containers:
-       - name: nginx
-         image: nginx:1.27-alpine
-         ports:
-           - containerPort: 80
-   ---
-   apiVersion: v1
-   kind: Pod
-   metadata:
-     name: client-b
-     namespace: d-test
-   spec:
-     nodeName: "<WORKER_2_NAME>"
-     containers:
-       - name: busybox
-         image: busybox:1.37
-         command: ["sh", "-c", "sleep 3600"]
-   ---
-   apiVersion: v1
-   kind: Service
-   metadata:
-     name: web
-     namespace: d-test
-   spec:
-     type: ClusterIP
-     selector:
-       app: web
-     ports:
-       - port: 80
-         targetPort: 80
-
-WORKER_1_NAME과 WORKER_2_NAME을 서로 다른 워커
-노드의 실제 이름으로 변경합니다.
-
-.. code-block:: bash
-
-   kubectl apply -f ~/capi/d-test.yaml
-
-   kubectl -n d-test wait \
-       --for=condition=Ready pod --all --timeout=180s
-
-   kubectl -n d-test get pods -o wide
-   kubectl -n d-test get svc
+------------------------------------------------------------
 
 파드 간 직접 통신
-~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: bash
 
@@ -419,29 +354,36 @@ WORKER_1_NAME과 WORKER_2_NAME을 서로 다른 워커
 nginx 웹 페이지의 HTML 응답이 반환되는지 확인합니다.
 
 DNS 확인
-~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: bash
 
    kubectl -n d-test exec client-b -- \
        nslookup web.d-test.svc.cluster.local
 
-Service 이름이 ClusterIP로 정상 변환되는지 확인합니다.
+Service 이름이 ClusterIP로 정상적으로 해석되는지
+확인합니다.
 
 Service 접근 확인
-~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: bash
 
    kubectl -n d-test exec client-b -- \
        wget -qO- -T 5 http://web
 
-Service 이름으로 nginx에 접근할 수 있는지 확인합니다.
+Service 이름을 이용하여 nginx에 접근할 수 있는지
+확인합니다.
 
 테스트 자원 정리
-~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-테스트가 완료되면 테스트 전용 네임스페이스만 삭제합니다.
+테스트가 완료되면 테스트 전용 네임스페이스를
+삭제합니다.
+
+.. code-block:: bash
+
+   kubectl delete namespace d-test
 
 .. code-block:: bash
 
