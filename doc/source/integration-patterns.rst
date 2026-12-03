@@ -76,9 +76,9 @@ OpenStack과 Kubernetes를 결합하는 두 가지 방향을 다룹니다.
 .. warning::
 
    두 패턴은 독립된 실습 환경을 전제로 합니다.
-   KoO의 Kolla-Ansible 구축 절차는 호스트 libvirt 서비스를 중지하지만,
-   OoK의 노드 VM은 그 서비스를 사용합니다. OoK VM이 실행 중인 서버에
-   KoO의 서비스 중지 명령을 그대로 적용하지 않습니다.
+   Kubernetes on OpenStack의 Kolla-Ansible 구축 절차는 호스트 libvirt 서비스를 중지하지만,
+   OpenStack on Kubernetes의 노드 VM은 그 서비스를 사용합니다. OpenStack on Kubernetes VM이 실행 중인 서버에
+   Kubernetes on OpenStack의 서비스 중지 명령을 그대로 적용하지 않습니다.
 
 상세 가이드
 -----------
