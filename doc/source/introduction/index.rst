@@ -62,7 +62,7 @@ Kubernetes on OpenStack 환경에서는 Kolla-Ansible, Terraform,
 Cluster API와 CAPO를 활용한 단계별 수동 구축 기록을 제공합니다.
 수동 구축은 사용자가 단계별 설정과 명령을 직접 실행한다는 뜻이며,
 자동화 도구를 사용하지 않는다는 뜻은 아닙니다.
-별도 구현 저장소에는 KoO 자동화 코드도 있습니다.
+별도 구현 저장소에는 Kubernetes on OpenStack 자동화 코드도 있습니다.
 문서 범위와 코드 위치는 :doc:`../kubernetes-on-openstack/index` 에서
 확인합니다.
 

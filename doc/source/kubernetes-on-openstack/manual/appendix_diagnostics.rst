@@ -347,7 +347,7 @@ Calico Typha 규칙이 장기적으로 유지되는지는
 --------------------------------------------
 
 위의 미검증 항목은 이 수동 구축 기록의 범위입니다.
-별도 구현 저장소의 KoO README에는 삭제 후 같은 매니페스트로
+별도 구현 저장소의 Kubernetes on OpenStack README에는 삭제 후 같은 매니페스트로
 클러스터를 한 번 재생성한 후속 시험이 기록되어 있습니다.
 이 기록은 새 서버의 전체 반복 구축 성공이나 이번 문서 검토에서
 직접 재실행한 결과를 뜻하지 않습니다.
@@ -360,7 +360,7 @@ Calico Typha 규칙이 장기적으로 유지되는지는
 수동 구축의 OpenStack CLI 추가 명령을 장기 유지가 보장되는 설정으로
 해석하지 않습니다. 해당 수정의 새 클러스터 검증 여부는 별도 확인 대상입니다.
 
-* `후속 KoO README와 검증 범위
+* `후속 Kubernetes on OpenStack README와 검증 범위
   <https://github.com/mayura13/openstack_project/blob/33f7476a76dccdf432f496fd326489e84b35fbb9/k8s-on-openstack/README.md>`_
 * `CAPO 관리 보안 그룹 규칙을 포함한 템플릿
   <https://github.com/mayura13/openstack_project/blob/33f7476a76dccdf432f496fd326489e84b35fbb9/k8s-on-openstack/stage4/k8s-lab.yaml.tpl>`_
